@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#2c1a0c"/>
+      <stop offset="0.55" stop-color="#6a3d14"/>
+      <stop offset="1" stop-color="#241409"/>
+    </linearGradient>
+    <radialGradient id="ambient" cx="50%" cy="42%" r="58%">
+      <stop offset="0" stop-color="#f4b95f" stop-opacity="0.42"/>
+      <stop offset="0.55" stop-color="#d88b2d" stop-opacity="0.12"/>
+      <stop offset="1" stop-color="#d88b2d" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="flameGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0" stop-color="#ffe4a3" stop-opacity="0.55"/>
+      <stop offset="1" stop-color="#f0a93c" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fff4d4"/>
+      <stop offset="0.45" stop-color="#eebc68"/>
+      <stop offset="1" stop-color="#b86f20"/>
+    </linearGradient>
+    <linearGradient id="page" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fff7e4"/>
+      <stop offset="1" stop-color="#d8b785"/>
+    </linearGradient>
+    <linearGradient id="cover" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#b87428"/>
+      <stop offset="1" stop-color="#744415"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="512" height="512" fill="url(#bg)"/>
+  <circle cx="256" cy="256" r="230" fill="url(#ambient)"/>
+  <circle cx="256" cy="256" r="198" fill="none" stroke="#eab963" stroke-opacity="0.5" stroke-width="6"/>
+  <circle cx="256" cy="256" r="176" fill="none" stroke="#f6d28d" stroke-opacity="0.2" stroke-width="2"/>
+
+  <circle cx="256" cy="226" r="92" fill="url(#flameGlow)"/>
+
+  <!-- Lamp flame -->
+  <path d="M256 142 C 222 190 220 242 256 276 C 292 242 290 190 256 142 Z" fill="url(#gold)"/>
+  <path d="M256 202 C 243 222 243 246 256 262 C 269 246 269 222 256 202 Z" fill="#fffaf0"/>
+
+  <!-- Diya bowl -->
+  <path d="M256 270 L256 288" stroke="#ffe4a3" stroke-width="5" stroke-linecap="round" opacity="0.8"/>
+  <path d="M174 286 Q256 328 338 286 Q322 324 256 324 Q190 324 174 286 Z" fill="url(#gold)"/>
+  <path d="M184 292 Q256 312 328 292" fill="none" stroke="#fff4d4" stroke-opacity="0.45" stroke-width="4" stroke-linecap="round"/>
+
+  <!-- Open book -->
+  <path d="M98 340 Q178 322 256 350 Q334 322 414 340 L414 412 Q334 394 256 424 Q178 394 98 412 Z" fill="url(#cover)"/>
+  <path d="M256 344 C 216 326 166 322 116 334 L116 394 C 166 382 218 386 256 404 Z" fill="url(#page)"/>
+  <path d="M256 344 C 296 326 346 322 396 334 L396 394 C 346 382 294 386 256 404 Z" fill="url(#page)"/>
+  <path d="M256 344 L256 404" stroke="#9b6528" stroke-width="4" opacity="0.75"/>
+
+  <g fill="none" stroke="#9e6a2f" stroke-width="4" stroke-linecap="round" opacity="0.5">
+    <path d="M140 350 C 170 343 200 348 230 360"/>
+    <path d="M140 368 C 170 361 200 366 230 378"/>
+    <path d="M140 386 C 162 381 186 383 208 390"/>
+    <path d="M372 350 C 342 343 312 348 282 360"/>
+    <path d="M372 368 C 342 361 312 366 282 378"/>
+    <path d="M372 386 C 350 381 326 383 304 390"/>
+  </g>
+</svg>

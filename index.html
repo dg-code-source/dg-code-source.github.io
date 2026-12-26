@@ -5,6 +5,14 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Contemplative Digital Library · dg-code-source</title>
   <meta name="description" content="A unified home for Spiritual Translations, Mystic Poetry Archive, Religious Songs &amp; Gurbani Archive, and Max Arthur Macauliffe's The Sikh Religion, Vol. 1 (Guru Nanak).">
+  <meta name="theme-color" content="#8c4f13">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Digital Library">
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" type="image/svg+xml" href="assets/icons/icon.svg">
+  <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
+  <script src="assets/pwa.js" defer></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Lora:ital,wght@0,400;0,600;1,400&family=Noto+Sans+Devanagari:wght@400;500;600&display=swap" rel="stylesheet">
@@ -161,6 +169,52 @@
       color: var(--text-muted);
       margin-top: 0.65rem;
     }
+    .offline-status {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      margin-top: 1.25rem;
+      padding: 0.42rem 0.92rem;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      background: var(--surface);
+      color: var(--text-muted);
+      font-size: 0.8rem;
+      line-height: 1.35;
+    }
+    .offline-status[hidden] { display: none; }
+    .offline-dot {
+      flex: none;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 0 3px var(--accent-soft);
+    }
+    .offline-status[data-state="saving"] .offline-dot {
+      animation: offline-pulse 1.2s ease-in-out infinite;
+    }
+    .offline-status[data-state="ready"] .offline-dot {
+      background: #2f8f5b;
+      box-shadow: 0 0 0 3px rgba(47, 143, 91, 0.16);
+    }
+    .offline-status[data-state="error"] .offline-dot {
+      background: #b23b3b;
+      box-shadow: 0 0 0 3px rgba(178, 59, 59, 0.16);
+    }
+    @keyframes offline-pulse {
+      0%, 100% { opacity: 0.45; transform: scale(0.85); }
+      50% { opacity: 1; transform: scale(1); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .offline-status[data-state="saving"] .offline-dot { animation: none; }
+    }
+    .install-btn {
+      border-color: var(--accent);
+      color: var(--accent);
+      font-weight: 600;
+    }
+    .install-btn[hidden] { display: none; }
 
     /* 2x2 card grid */
     .cards {
@@ -263,6 +317,8 @@
       font-size: 0.83rem;
       color: var(--text-muted);
     }
+    footer p { margin: 0.35rem 0; }
+    .footer-note { font-size: 0.78rem; }
 
     @media (max-width: 900px) {
       main { padding: 2.6rem 1.1rem 3rem; }
@@ -281,6 +337,7 @@
         <button class="btn" data-set-theme="light">Light</button>
         <button class="btn" data-set-theme="sepia">Sepia</button>
         <button class="btn" data-set-theme="dark">Dark</button>
+        <button class="btn install-btn" id="install-app-btn" type="button" hidden>Install App</button>
         <a class="btn" href="https://github.com/dg-code-source" target="_blank" rel="noopener">GitHub</a>
       </div>
     </div>
@@ -292,6 +349,10 @@
       <h1>Teachings, Poetry &amp; Sacred Song</h1>
       <p>A quiet home bringing together four curated open archives — contemplative discourse translations with audio, trilingual mystic poetry, devotional songs &amp; Gurbani, and Max Arthur Macauliffe’s <em>The Sikh Religion, Vol. 1</em>.</p>
       <p class="hi-line">आध्यात्मिक अनुवाद, रहस्यवादी काव्य एवं धार्मिक गीत व गुरबाणी का एकत्रित संग्रह</p>
+      <div class="offline-status" id="offline-status" role="status" aria-live="polite" hidden>
+        <span class="offline-dot" aria-hidden="true"></span>
+        <span id="offline-status-text">Preparing offline library…</span>
+      </div>
     </section>
 
     <section class="cards" aria-label="Archives">
@@ -365,6 +426,7 @@
 
   <footer>
     <p>Hosted on GitHub Pages · <a href="https://github.com/dg-code-source" target="_blank" rel="noopener">github.com/dg-code-source</a></p>
+    <p class="footer-note">After one online visit, all four libraries work offline as an installable app. External audio, video, and GitHub source links need internet.</p>
   </footer>
 
   <script>
